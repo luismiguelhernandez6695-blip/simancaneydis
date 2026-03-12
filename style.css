@@ -1,0 +1,337 @@
+/* =========================================
+   VARIABLES Y RESET
+   ========================================= */
+:root {
+    --oro: #cfb53b;
+    --fondo: #050706;
+    --texto: #e2d9c2;
+    --glass: rgba(207, 181, 59, 0.05);
+    --glass-borde: rgba(207, 181, 59, 0.2);
+}
+
+/* Evitar desbordes horizontales (Regla de oro para móviles) */
+html, body { 
+    max-width: 100%; 
+    overflow-x: hidden; 
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body { 
+    background-color: var(--fondo); 
+    color: var(--texto); 
+    font-family: 'Cormorant Garamond', serif; 
+    cursor: none; /* Se restaura en móviles */
+    -webkit-font-smoothing: antialiased; /* Suaviza fuentes en iOS/Mac */
+}
+
+/* =========================================
+   ATMÓSFERA: NIEBLA Y PARTÍCULAS
+   ========================================= */
+#particulas-oro {
+    position: fixed; top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    pointer-events: none; z-index: 1;
+}
+
+.niebla-master {
+    position: fixed; top: 0; left: 0; 
+    width: 100vw; height: 100vh;
+    pointer-events: none; z-index: 0; opacity: 0.25;
+    overflow: hidden; mix-blend-mode: screen;
+}
+.bruma {
+    width: 200vw; height: 100%;
+    background: url('https://raw.githubusercontent.com/danielstuart14/CSS_FOG_ANIMATION/master/fog1.png') repeat-x;
+    background-size: contain;
+    animation: bruma-movimiento 70s linear infinite;
+    will-change: transform; /* Optimización de GPU para evitar lag en scroll */
+}
+@keyframes bruma-movimiento {
+    0% { transform: translate3d(0, 0, 0); }
+    100% { transform: translate3d(-50%, 0, 0); }
+}
+
+/* =========================================
+   CURSOR REACTIVO (Lujo)
+   ========================================= */
+#cursor-aura {
+    width: 40px; height: 40px; border: 1px solid var(--oro);
+    position: fixed; border-radius: 50%; pointer-events: none;
+    z-index: 10000; transition: transform 0.15s ease-out, width 0.3s, height 0.3s, background 0.3s;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 15px rgba(207, 181, 59, 0.2);
+}
+#cursor-aura.expandido { width: 70px; height: 70px; background: rgba(207, 181, 59, 0.1); border-color: transparent; }
+#cursor-punto { width: 6px; height: 6px; background: var(--texto); position: fixed; border-radius: 50%; pointer-events: none; z-index: 10001; transform: translate(-50%, -50%); }
+
+/* =========================================
+   NAVEGACIÓN (Menú Cortina)
+   ========================================= */
+.nav-vanguardia { 
+    position: fixed; width: 100%; top: 0; display: flex; justify-content: space-between; align-items: center;
+    padding: 20px 5vw; /* Padding fluido basado en el ancho de la pantalla */
+    background: rgba(5,7,6,0.8); backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--glass-borde); z-index: 9000;
+}
+.logo-oro { font-family: 'Cinzel Decorative', serif; color: var(--oro); letter-spacing: 2px; font-size: clamp(1rem, 2vw, 1.2rem); }
+.controles-nav { display: flex; align-items: center; gap: 30px; }
+.reproductor-bio { display: flex; align-items: center; gap: 10px; font-size: 0.9rem; color: var(--oro); cursor: none;}
+#icono-sonido { font-size: 1.2rem; }
+
+/* Área de toque expandida para el menú en móviles */
+.menu-hamburguesa { display: flex; flex-direction: column; gap: 6px; z-index: 9002; padding: 10px; cursor: none;}
+.barra { width: 30px; height: 2px; background-color: var(--oro); transition: 0.3s; }
+
+.enlaces-lujo {
+    position: fixed; top: -100vh; left: 0; width: 100%; height: 100vh;
+    background: rgba(5,7,6,0.95); backdrop-filter: blur(20px);
+    display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 6vh;
+    list-style: none; transition: top 0.7s cubic-bezier(0.77, 0, 0.175, 1); z-index: 9001;
+}
+.enlaces-lujo.abierto { top: 0; }
+.link-magico { font-family: 'Cinzel Decorative', serif; font-size: clamp(2rem, 6vw, 3rem); color: var(--texto); text-decoration: none; transition: 0.3s; }
+.link-magico:hover { color: var(--oro); letter-spacing: 5px; }
+
+/* =========================================
+   PORTAL (HERO)
+   ========================================= */
+.hero-portal {
+    height: 100vh; display: flex; justify-content: center; align-items: center;
+    position: relative; z-index: 10; text-align: center; padding: 0 5vw;
+}
+.cristal-contenedor {
+    background: var(--glass); backdrop-filter: blur(8px);
+    padding: clamp(30px, 5vw, 60px) clamp(20px, 4vw, 40px); 
+    border: 1px solid var(--glass-borde); border-radius: 4px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+    width: 100%; max-width: 900px;
+}
+/* Tipografía fluida: se adapta suavemente desde 2.5rem en móvil hasta 4.5rem en PC */
+.titulo-magico { font-family: 'Cinzel Decorative', serif; font-size: clamp(2.2rem, 6vw, 4.5rem); color: var(--oro); text-shadow: 0 0 20px rgba(207,181,59,0.3); min-height: clamp(60px, 10vw, 90px);}
+.divisor-diamante { font-size: 1.5rem; color: var(--oro); margin: 20px 0; animation: latido 3s infinite; }
+.lema { font-family: 'Almendra Display', cursive; font-size: clamp(1.4rem, 3vw, 1.8rem); color: var(--texto); }
+
+/* =========================================
+   SECCIONES Y HERBOLARIO INTERACTIVO
+   ========================================= */
+.cuerpo-pagina { position: relative; z-index: 10; padding-bottom: 50px; }
+.seccion-revelar { opacity: 0; transform: translateY(50px); transition: all 1s ease-out; }
+.seccion-revelar.visible { opacity: 1; transform: translateY(0); }
+.titulo-seccion { font-family: 'Almendra Display', cursive; font-size: clamp(2.5rem, 5vw, 3.5rem); color: var(--oro); text-align: center; margin: 80px 0 50px; }
+
+/* Grid responsivo: 1 columna en móvil, múltiples en PC */
+.grid-herbolario { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 40px; padding: 0 5vw; }
+.carta-planta { 
+    height: 480px; position: relative; overflow: hidden; 
+    border: 1px solid var(--glass-borde); background: var(--fondo); border-radius: 4px;
+}
+.imagen-planta { 
+    width: 100%; height: 100%; background-size: cover; background-position: center;
+    filter: sepia(0.8) brightness(0.5); transition: 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.info-planta { 
+    position: absolute; bottom: 0; left: 0; width: 100%; padding: 40px 30px 30px;
+    background: linear-gradient(to top, rgba(5,7,6,0.98), transparent); 
+    transform: translateY(40px); transition: 0.5s;
+}
+.info-planta h3 { font-family: 'Cinzel Decorative', serif; color: var(--oro); margin-bottom: 10px; font-size: 1.8rem; }
+
+/* En dispositivos que soportan hover (PC) */
+@media (hover: hover) {
+    .carta-planta:hover .imagen-planta { filter: sepia(0) brightness(0.9); transform: scale(1.05); }
+    .carta-planta:hover .info-planta { transform: translateY(0); }
+    .carta-planta:hover .oro-tag { background: rgba(207, 181, 59, 0.1); }
+}
+
+/* En dispositivos táctiles (Móviles), mostramos la info siempre para evitar doble toque */
+@media (hover: none) {
+    .info-planta { transform: translateY(0); }
+    .imagen-planta { filter: sepia(0.3) brightness(0.7); }
+}
+
+.oro-tag { 
+    display: inline-block; margin-top: 15px; font-family: 'Cinzel Decorative', serif; 
+    font-size: 0.8rem; color: var(--oro); border: 1px solid var(--oro); padding: 8px 18px; 
+    letter-spacing: 1px; transition: 0.3s;
+}
+
+/* =========================================
+   ALQUIMIA Y TESTIMONIOS
+   ========================================= */
+.vidrio-alquimico {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 40px;
+    padding: 0 5vw; margin-top: 40px;
+}
+.video-frame { flex: 1; min-width: 280px; text-align: center; }
+/* Ajuste de TikTok para móviles */
+.video-frame blockquote { width: 100% !important; max-width: 400px; margin: 0 auto; }
+
+.texto-ritual { flex: 1; min-width: 280px; text-align: center; }
+.oro-neon { font-family: 'Cinzel Decorative', serif; font-size: clamp(2rem, 4vw, 3rem); color: var(--oro); margin-bottom: 20px; }
+
+.grid-testimonios { display: flex; justify-content: center; padding: 0 5vw; }
+.tarjeta-testimonio {
+    background: var(--glass); padding: clamp(20px, 5vw, 40px); border: 1px solid var(--glass-borde);
+    text-align: center; max-width: 600px; backdrop-filter: blur(5px);
+}
+.cita { font-size: clamp(1.2rem, 3vw, 1.5rem); font-style: italic; margin-bottom: 20px; color: var(--texto); }
+.nombre-autor { font-family: 'Cinzel Decorative', serif; color: var(--oro); letter-spacing: 2px; }
+
+/* =========================================
+   MODAL DE RECETAS (GLASSMORPHISM PREMIUM)
+   ========================================= */
+.modal-oculto {
+    position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+    background: rgba(5,7,6,0.85); backdrop-filter: blur(15px);
+    display: flex; justify-content: center; align-items: center;
+    opacity: 0; pointer-events: none; transition: opacity 0.4s ease; z-index: 9999;
+}
+.modal-oculto.activo { opacity: 1; pointer-events: all; }
+
+.modal-contenido {
+    background: rgba(10, 12, 10, 0.95); border: 1px solid var(--oro);
+    padding: clamp(30px, 6vw, 60px) clamp(20px, 5vw, 50px); 
+    max-width: 600px; width: 90%; text-align: center;
+    position: relative; transform: scale(0.95); transition: transform 0.4s ease;
+    box-shadow: 0 0 50px rgba(207,181,59,0.15); max-height: 90vh; overflow-y: auto;
+}
+.modal-oculto.activo .modal-contenido { transform: scale(1); }
+
+/* Área de toque expandida para el botón cerrar en móviles */
+.btn-cerrar {
+    position: absolute; top: 15px; right: 15px; background: none; border: none;
+    color: var(--oro); font-size: 1.8rem; transition: 0.3s; padding: 10px; z-index: 10;
+}
+@media (hover: hover) { .btn-cerrar:hover { transform: rotate(90deg); } }
+
+#modal-titulo { font-family: 'Cinzel Decorative', serif; font-size: clamp(1.8rem, 5vw, 2.5rem); color: var(--oro); margin-top: 10px;}
+#modal-texto { font-size: clamp(1rem, 3vw, 1.2rem); line-height: 1.8; color: var(--texto); margin-top: 20px; }
+
+/* =========================================
+   FOOTER Y FLOTANTES
+   ========================================= */
+.footer-lujo {
+    text-align: center; padding: 40px 5vw; border-top: 1px solid var(--glass-borde);
+    background: rgba(5,7,6,0.9); font-size: 0.9rem; letter-spacing: 1px;
+}
+.footer-lujo strong { color: var(--oro); font-family: 'Cinzel Decorative', serif; font-weight: normal;}
+.copyright { opacity: 0.5; margin-top: 10px; font-size: 0.8rem; }
+
+.nexo-wsp {
+    position: fixed; bottom: clamp(20px, 4vw, 40px); right: clamp(20px, 4vw, 40px); 
+    width: clamp(50px, 12vw, 60px); height: clamp(50px, 12vw, 60px);
+    background: #25D366; border-radius: 50%; display: flex; justify-content: center; align-items: center;
+    z-index: 9000; box-shadow: 0 0 20px rgba(37, 211, 102, 0.4);
+}
+.runa-wsp svg { width: clamp(24px, 6vw, 30px); height: clamp(24px, 6vw, 30px); }
+.aura-pulso {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    border-radius: 50%; border: 2px solid #25D366; animation: expandirPulso 2s infinite;
+}
+
+@keyframes latido { 0%, 100% { transform: scale(1); opacity: 0.8; } 50% { transform: scale(1.2); opacity: 1; text-shadow: 0 0 10px var(--oro); } }
+@keyframes expandirPulso { 0% { transform: scale(1); opacity: 1; } 100% { transform: scale(1.6); opacity: 0; } }
+
+/* =========================================
+   MEDIA QUERIES ESTRICTAS (Solo Móviles)
+   ========================================= */
+@media (max-width: 768px) {
+    body, *, .reproductor-bio, .menu-hamburguesa { cursor: auto !important; }
+    #cursor-aura, #cursor-punto, #particulas-oro { display: none !important; }
+    
+    /* Ocultamos texto largo para que la barra no colapse */
+    #txt-sonido { display: none; }
+    
+    /* Reducimos la opacidad de la niebla para no molestar la lectura en pantallas chicas */
+    .niebla-master { opacity: 0.15; }
+}
+/* =========================================
+   TIENDA PRIVADA (LA BÓVEDA)
+   ========================================= */
+.input-grupo {
+    display: flex; flex-direction: column; gap: 15px; align-items: center;
+}
+
+.input-lujo {
+    background: rgba(5,7,6,0.6);
+    border: 1px solid var(--glass-borde);
+    color: var(--oro);
+    padding: 15px 20px;
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 1.2rem;
+    text-align: center;
+    width: 100%;
+    outline: none;
+    transition: 0.3s;
+    border-radius: 4px;
+    letter-spacing: 2px;
+}
+.input-lujo:focus { border-color: var(--oro); box-shadow: 0 0 15px rgba(207,181,59,0.2); }
+.input-lujo::placeholder { color: rgba(226, 217, 194, 0.4); font-family: 'Cormorant Garamond', serif; letter-spacing: 1px;}
+
+.btn-oro {
+    background: transparent;
+    border: 1px solid var(--oro);
+    color: var(--oro);
+    font-family: 'Cinzel Decorative', serif;
+    padding: 12px 30px;
+    font-size: 1.1rem;
+    letter-spacing: 3px;
+    transition: 0.4s;
+    width: 100%;
+    border-radius: 4px;
+}
+@media (hover: hover) {
+    .btn-oro:hover { background: var(--oro); color: var(--fondo); box-shadow: 0 0 20px rgba(207,181,59,0.5); }
+}
+
+.mensaje-oculto {
+    color: #a33b3b; font-style: italic; margin-top: 15px; opacity: 0; transition: 0.3s; font-size: 0.9rem;
+}
+.mensaje-oculto.visible { opacity: 1; }
+
+.tienda-oculta {
+    max-height: 0; overflow: hidden; opacity: 0; transition: max-height 1.5s ease-in-out, opacity 1s ease-in-out;
+}
+.tienda-oculta.desbloqueada {
+    max-height: 2000px; /* Suficiente para desplegar el contenido */
+    opacity: 1;
+    margin-top: 40px;
+}
+
+.carta-premium { border-color: var(--oro); box-shadow: 0 0 15px rgba(207,181,59,0.1); }
+.carta-premium .info-planta { background: linear-gradient(to top, rgba(5,7,6,1) 30%, transparent); }
+
+.btn-comprar {
+    display: inline-block; margin-top: 20px; font-family: 'Cinzel Decorative', serif; 
+    font-size: 0.9rem; color: var(--fondo); background-color: var(--oro); 
+    padding: 10px 20px; text-decoration: none; border-radius: 2px;
+    letter-spacing: 1px; transition: 0.3s; width: 100%; text-align: center;
+}
+@media (hover: hover) {
+    .btn-comprar:hover { background-color: var(--texto); box-shadow: 0 0 15px rgba(207,181,59,0.4); }
+}
+/* =========================================
+   ESTILOS ESPECÍFICOS DE LA TIENDA
+   ========================================= */
+.carta-premium { border-color: var(--oro); box-shadow: 0 0 20px rgba(207,181,59,0.15); }
+
+.btn-comprar {
+    display: inline-block; margin-top: 10px; font-family: 'Cinzel Decorative', serif; 
+    font-size: 1rem; color: var(--fondo); background-color: var(--oro); 
+    padding: 12px 20px; text-decoration: none; border-radius: 2px;
+    letter-spacing: 1px; transition: 0.3s; width: 100%; text-align: center;
+}
+@media (hover: hover) {
+    .btn-comprar:hover { background-color: var(--texto); box-shadow: 0 0 20px rgba(207,181,59,0.5); transform: translateY(-2px); }
+}
+/* Estilos para los filtros de la tienda */
+.filtro-btn {
+    background: transparent; border: 1px solid var(--glass-borde); color: var(--texto);
+    font-family: 'Cinzel Decorative', serif; padding: 10px 20px; cursor: pointer;
+    border-radius: 4px; transition: 0.3s; font-size: 0.9rem; letter-spacing: 1px;
+}
+.filtro-btn:hover, .filtro-btn.activo { border-color: var(--oro); color: var(--oro); box-shadow: 0 0 15px rgba(207,181,59,0.2); }
+.item-tienda { transition: opacity 0.4s ease, transform 0.4s ease; display: block; }
+.item-tienda.oculto { display: none; opacity: 0; transform: scale(0.9); }

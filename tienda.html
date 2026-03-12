@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>El Santuario | Tienda de Guía Espiritual</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Almendra+Display&family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body style="padding-top: 100px;"> <canvas id="particulas-oro"></canvas>
+    <div class="niebla-master"><div class="bruma"></div></div>
+
+    <div id="cursor-aura"></div>
+    <div id="cursor-punto"></div>
+
+    <nav class="nav-vanguardia">
+        <div class="logo-oro">✧ NEYDIS SIMANCA ✧</div>
+        <div class="controles-nav">
+            <div class="menu-hamburguesa" id="menu-trigger">
+                <span class="barra"></span>
+                <span class="barra"></span>
+            </div>
+        </div>
+        <ul class="enlaces-lujo" id="menu-lista">
+            <li><a href="index.html" class="link-magico">EL GRIMORIO (INICIO)</a></li>
+            <li><a href="index.html#herbolario" class="link-magico">HERBOLARIO</a></li>
+        </ul>
+    </nav>
+
+    <main class="cuerpo-pagina" style="min-height: 80vh;">
+        
+        <section class="seccion-revelar visible">
+            <h1 class="titulo-seccion" style="font-size: clamp(3rem, 6vw, 4.5rem); margin-top: 40px;">Catálogo del Santuario</h1>
+            
+            <div class="filtros-tienda" style="text-align: center; margin-bottom: 50px; display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; padding: 0 5vw;">
+                <button class="filtro-btn activo" data-filtro="todos">Todos los Caminos</button>
+                <button class="filtro-btn" data-filtro="lecturas">Lecturas y Astros</button>
+                <button class="filtro-btn" data-filtro="sanacion">Guía y Sanación</button>
+                <button class="filtro-btn" data-filtro="elixires">Elixires Herbales</button>
+            </div>
+            
+            <div class="grid-herbolario" id="catalogo-grid" style="max-width: 1200px; margin: 0 auto;">
+                
+                <div class="carta-planta carta-premium item-tienda lecturas" style="height: 550px;">
+                    <div class="imagen-planta" style="background-image: url('https://images.unsplash.com/photo-1630159914088-a1895c434cb4?q=80&w=1000&auto=format&fit=crop');"></div>
+                    <div class="info-planta" style="background: linear-gradient(to top, rgba(5,7,6,1) 40%, transparent); transform: translateY(0);">
+                        <h3>Lectura de Tarot Evolutivo</h3>
+                        <p style="margin-bottom: 15px;">Desbloquea energías estancadas y traza tu camino espiritual.</p>
+                        <span class="oro-tag" style="display: block; width: fit-content; margin-bottom: 20px;">60 Minutos</span>
+                        <a href="https://wa.me/573103738687?text=Hola,%20deseo%20reservar%20una%20Lectura%20de%20Tarot" target="_blank" class="btn-comprar">Agendar Sesión ✦</a>
+                    </div>
+                </div>
+
+                <div class="carta-planta carta-premium item-tienda lecturas" style="height: 550px;">
+                    <div class="imagen-planta" style="background-image: url('https://images.unsplash.com/photo-1532968961962-8bfcfaa8ef63?q=80&w=1000&auto=format&fit=crop');"></div>
+                    <div class="info-planta" style="background: linear-gradient(to top, rgba(5,7,6,1) 40%, transparent); transform: translateY(0);">
+                        <h3>Estudio Astrológico Integral</h3>
+                        <p style="margin-bottom: 15px;">Comprende tu propósito de vida y tus dones espirituales ocultos.</p>
+                        <span class="oro-tag" style="display: block; width: fit-content; margin-bottom: 20px;">Estudio + Sesión</span>
+                        <a href="https://wa.me/573103738687?text=Hola,%20deseo%20reservar%20un%20Estudio%20Astrológico" target="_blank" class="btn-comprar">Solicitar Estudio ✦</a>
+                    </div>
+                </div>
+
+                <div class="carta-planta carta-premium item-tienda sanacion" style="height: 550px;">
+                    <div class="imagen-planta" style="background-image: url('https://images.unsplash.com/photo-1608222351212-18fe0ec7b13b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"></div>
+                    <div class="info-planta" style="background: linear-gradient(to top, rgba(5,7,6,1) 40%, transparent); transform: translateY(0);">
+                        <h3>Guía Espiritual Profunda</h3>
+                        <p style="margin-bottom: 15px;">Acompañamiento uno a uno para conectar con la conciencia divina.</p>
+                        <span class="oro-tag" style="display: block; width: fit-content; margin-bottom: 20px;">Sesión Privada</span>
+                        <a href="https://wa.me/573103738687?text=Hola,%20busco%20Guía%20Espiritual" target="_blank" class="btn-comprar">Agendar Sesión ✦</a>
+                    </div>
+                </div>
+
+                <div class="carta-planta carta-premium item-tienda elixires" style="height: 550px;">
+                    <div class="imagen-planta" style="background-image: url('https://images.unsplash.com/photo-1544365558-35aa4afcf11f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"></div>
+                    <div class="info-planta" style="background: linear-gradient(to top, rgba(5,7,6,1) 40%, transparent); transform: translateY(0);">
+                        <h3>Kit de Sanación de Salvia</h3>
+                        <p style="margin-bottom: 15px;">Herramientas consagradas para purificar tu espacio y elevar tu vibración.</p>
+                        <span class="oro-tag" style="display: block; width: fit-content; margin-bottom: 20px;">Envío Nacional</span>
+                        <a href="https://wa.me/573103738687?text=Hola,%20deseo%20adquirir%20el%20Kit%20de%20Sanación" target="_blank" class="btn-comprar">Adquirir Kit ✦</a>
+                    </div>
+                </div>
+
+                </div>
+        </section>
+
+    </main>
+
+    <footer class="footer-lujo">
+        <p>Un ecosistema creado por <strong>Neydis Simanca</strong></p>
+        <p class="copyright">© 2026 Todos los derechos reservados.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
